@@ -36,8 +36,8 @@ button{font:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.025em}
 h2{font-size:clamp(28px,3.6vw,48px);line-height:1.08}
 .lead{color:var(--ink2);font-size:18px;max-width:52ch}
-section{padding:120px 0}
-.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+section{padding:76px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
 .sec-head .lead{justify-self:end}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 26px;border-radius:4px;font-weight:600;font-size:16px;cursor:pointer;border:0;transition:background .2s,color .2s}
@@ -111,10 +111,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,246,243,.94);backdro
 
 /* before / after */
 .ba-sec{background:var(--concrete)}
-.ba-wrap{display:grid;grid-template-columns:1fr minmax(0,520px);grid-template-areas:"text ba" "ctrl ba";column-gap:72px;align-items:end}
+.ba-wrap{display:grid;grid-template-columns:1fr minmax(0,460px);grid-template-areas:"text ba" "ctrl ba";column-gap:72px;align-items:end}
 .ba-text{grid-area:text}.ba-ctrl{grid-area:ctrl;align-self:start}.ba{grid-area:ba}
 .ba-wrap .lead{margin-top:20px}
-.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:40px;max-width:400px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px;max-width:400px}
 .thumb{background:none;border:0;cursor:pointer;text-align:left;color:var(--ink2);font-size:14px;font-weight:500;padding:0}
 .thumb span{display:block;aspect-ratio:3/4;overflow:hidden;margin-bottom:8px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
 .thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(.5)}
@@ -137,7 +137,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,246,243,.94);backdro
 .why-ph figure{aspect-ratio:3/4;overflow:hidden}
 .why-ph img{width:100%;height:100%;object-fit:cover}
 .why-ph figcaption{font-size:15px;color:var(--ink2);margin-top:14px;max-width:44ch}
-.why-list{margin-top:44px;border-top:1px solid var(--line)}
+.why-list{margin-top:32px;border-top:1px solid var(--line)}
 .why-item{display:grid;grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
 .why-item h3{font-family:var(--text);font-weight:600;font-size:19px;letter-spacing:0;line-height:1.35}
 .why-item p{color:var(--ink2);font-size:16px}
@@ -155,7 +155,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,246,243,.94);backdro
 .stage h3{font-family:var(--text);font-weight:600;font-size:18px;letter-spacing:0;line-height:1.3;color:#fff;margin-bottom:10px}
 .stage p{font-size:15px;color:#B9B7B2;line-height:1.55}
 .stage .pay{display:inline-block;margin-top:16px;font-size:13px;font-weight:600;color:#fff;background:var(--wine);padding:5px 10px;border-radius:3px}
-.pay-note{margin-top:64px;padding-top:30px;border-top:1px solid #3D3F45;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pay-note{margin-top:48px;padding-top:30px;border-top:1px solid #3D3F45;display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .pay-note h3{font-size:clamp(20px,2vw,26px);color:#fff;line-height:1.2}
 .pay-note p{color:#B9B7B2}
 
@@ -169,7 +169,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,246,243,.94);backdro
 .rev .who{font-family:var(--display);font-size:22px;line-height:1.15}
 .rev .obj{color:var(--ink2);font-size:16px;margin-top:10px}
 .rev .wl{display:inline-block;margin-top:18px;font-weight:600;border-bottom:1px solid var(--oak);padding-bottom:2px}
-.rev-more{margin-top:48px;color:var(--ink2)}
+.rev-more{margin-top:32px;color:var(--ink2)}
 .rev-more a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--oak)}
 
 /* calculator */
@@ -203,12 +203,28 @@ input[type=range]{flex:1;accent-color:#fff;height:4px}
 .note{font-size:14px;color:var(--ink2);margin-top:14px}
 .mock-note{display:inline-block;margin-top:10px;font-size:12px;background:#FFF2C7;color:#6B5200;padding:4px 8px;border-radius:3px;align-self:flex-start}
 
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;gap:72px;align-items:start}
+.faq-wrap .lead{margin-top:18px}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-weight:600;font-size:18px;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);position:relative;transition:background .2s}
+.faq summary i:before,.faq summary i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .25s}
+.faq summary i:after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{background:var(--wine);box-shadow:none}
+.faq details[open] summary i:before{background:#fff}
+.faq details[open] summary i:after{transform:translate(-50%,-50%) rotate(0);background:#fff}
+.faq details p{color:var(--ink2);padding:0 56px 24px 0;max-width:62ch}
+.faq-sec{background:var(--concrete)}
+
 /* contacts */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:stretch}
 .contact .lead{margin-top:20px}
 .office{position:relative;overflow:hidden;min-height:520px}
 .office img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
-.c-list{margin:40px 0;border-top:1px solid var(--line)}
+.c-list{margin:32px 0;border-top:1px solid var(--line)}
 .c-list div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
 .c-list span{color:var(--ink2)}
 .c-list b{font-weight:500}
@@ -244,7 +260,8 @@ input[type=range]{height:28px}
   .sec-head{grid-template-columns:1fr;gap:18px}.sec-head .lead{justify-self:start}
   .hero-sub{grid-template-columns:1fr}
   .facts .wrap{grid-template-columns:1fr 1fr}
-  .ba-wrap,.why,.contact,.calc,.pay-note{grid-template-columns:1fr}
+  .ba-wrap,.why,.contact,.calc,.pay-note,.faq-wrap{grid-template-columns:1fr}
+  .faq-wrap{gap:28px}
   .ba{max-width:560px}
   .why{gap:44px}.why-ph{position:static}.why-ph figure{aspect-ratio:4/3}
   .timeline{grid-template-columns:1fr 1fr 1fr;row-gap:44px}
@@ -253,7 +270,7 @@ input[type=range]{height:28px}
 }
 @media (max-width:640px){
   body{font-size:16px;padding-bottom:78px}
-  section{padding:80px 0}
+  section{padding:52px 0}
   .wrap{padding:0 18px}
   .nav{height:64px}.nav .btn,.lang{display:none}
   .mmenu{top:64px}
@@ -294,8 +311,9 @@ input[type=range]{height:28px}
   .mbar.calc{grid-template-columns:1.1fr 1fr}
   .mbar.calc .mcalc{display:none}.mbar.calc .msum{display:flex}
   .opt span{padding:13px 16px}
-  .sec-head{margin-bottom:36px}
+  .sec-head{margin-bottom:28px}
   .lead{font-size:17px}
+  .faq summary{font-size:16px;padding:18px 0}.faq details p{padding:0 0 20px}
 }
 </style>
 </head>
@@ -308,7 +326,7 @@ input[type=range]{height:28px}
       <div><b>MBG</b><small>ремонт под ключ</small></div>
     </a>
     <nav class="menu" aria-label="Разделы">
-      <a href="#works">Объекты</a><a href="#ba">До и после</a><a href="#steps">Как работаем</a><a href="#reviews">Отзывы</a><a href="#calc">Стоимость</a><a href="#contacts">Контакты</a>
+      <a href="#works">Объекты</a><a href="#ba">До и после</a><a href="#steps">Как работаем</a><a href="#reviews">Отзывы</a><a href="#calc">Стоимость</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
     </nav>
     <div class="nav-right">
       <div class="lang"><button class="on" type="button">RU</button><button type="button">KZ</button></div>
@@ -319,7 +337,7 @@ input[type=range]{height:28px}
 </header>
 
 <nav class="mmenu" id="mmenu" aria-label="Разделы">
-  <a href="#works">Объекты</a><a href="#ba">До и после</a><a href="#why">Почему мы</a><a href="#steps">Как работаем</a><a href="#reviews">Отзывы</a><a href="#calc">Стоимость</a><a href="#contacts">Контакты</a>
+  <a href="#works">Объекты</a><a href="#ba">До и после</a><a href="#why">Почему мы</a><a href="#steps">Как работаем</a><a href="#reviews">Отзывы</a><a href="#calc">Стоимость</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
   <div class="mm-foot"><a href="tel:+77477990203">+7 747 799 02 03</a><span>Алтынсарина, 108</span></div>
 </nav>
 
@@ -462,7 +480,7 @@ input[type=range]{height:28px}
   <div class="wrap">
     <div class="sec-head">
       <h2>Сколько стоит<br>ваш ремонт</h2>
-      <p class="lead">Четыре вопроса, и вы увидите примерную сумму. Точную смету считаем после бесплатного замера.</p>
+      <p class="lead">Четыре вопроса, и вы увидите примерную сумму. Точную смету считаем после замера.</p>
     </div>
     <div class="calc">
       <form class="calc-form" id="calcForm" onsubmit="return false">
@@ -504,7 +522,26 @@ input[type=range]{height:28px}
   </div>
 </section>
 
-<!-- 8. КОНТАКТЫ -->
+<!-- 8. ЧАСТЫЕ ВОПРОСЫ -->
+<section class="faq-sec" id="faq">
+  <div class="wrap faq-wrap">
+    <div>
+      <h2>Частые вопросы</h2>
+      <p class="lead">Не нашли ответ на свой вопрос? Напишите в WhatsApp или позвоните.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>Сколько стоит ремонт квартиры?<i></i></summary><p>Зависит от площади, состояния квартиры и уровня отделки. Примерную сумму покажет калькулятор выше, точную смету считаем после замера на объекте.</p></details>
+      <details><summary>Сколько длится ремонт?<i></i></summary><p>Зависит от площади и сложности проекта. Например, квартиру 78 м² в ЖК Австрийский сдали под ключ за два месяца. Срок под ваш объект фиксируем в договоре.</p></details>
+      <details><summary>Нужно ли платить всю сумму сразу?<i></i></summary><p>Нет. Оплата идёт по этапам: следующий платёж только после того, как вы приняли предыдущую работу.</p></details>
+      <details><summary>Кто закупает материалы?<i></i></summary><p>Мы. Вам не нужно ездить по строительным магазинам, а за каждую покупку отчитываемся чеком.</p></details>
+      <details><summary>Можно сделать ремонт без дизайн-проекта?<i></i></summary><p>Можно. Делаем полный дизайн-проект, экспресс-проект или работаем по вашему готовому проекту.</p></details>
+      <details><summary>Как следить за ремонтом, если я в другом городе?<i></i></summary><p>Присылаем фото и видео с объекта на каждом этапе, так что ход работ видно из любого города.</p></details>
+      <details><summary>Делаете ремонт магазинов и офисов?<i></i></summary><p>Да, кроме квартир делаем коммерческие помещения под ключ: магазины, офисы, салоны.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. КОНТАКТЫ -->
 <section id="contacts">
   <div class="wrap contact">
     <div>
