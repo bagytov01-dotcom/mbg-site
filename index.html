@@ -87,21 +87,27 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,246,243,.94);backdro
 }
 
 /* works */
-.feature{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;cursor:pointer}
-.feature .info{background:var(--ink);color:#EDEBE7;padding:30px;display:flex;flex-direction:column;justify-content:space-between}
-.feature .info h3{font-size:clamp(22px,2vw,30px);line-height:1.1;color:#fff}
-.feature .info p{font-size:15px;color:#B9B7B2;margin-top:14px}
-.feature .info .more{font-size:15px;font-weight:600;color:#fff;border-bottom:1px solid var(--oak);align-self:flex-start;padding-bottom:3px}
-.feature figure{overflow:hidden;aspect-ratio:3/4}
-.feature img,.work img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.feature:hover img,.work:hover img{transform:scale(1.03)}
-.works{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 6px;margin-top:6px}
-.work{cursor:pointer;background:none;border:0;text-align:left;color:inherit;padding:0;display:flex;flex-direction:column;justify-content:flex-start;align-self:start}
-.work figure{overflow:hidden;aspect-ratio:3/4;position:relative;background:var(--concrete)}
-.work img{object-position:center 70%}
-.work .cnt{position:absolute;right:10px;bottom:10px;background:rgba(247,246,243,.92);color:var(--ink);font-size:13px;padding:4px 9px;border-radius:3px}
-.work h3{font-family:var(--text);font-weight:600;font-size:18px;letter-spacing:0;margin-top:14px;padding-right:12px}
-.work p{font-size:15px;color:var(--ink2);padding-right:12px}
+.car{position:relative}
+.car-track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;
+  padding:0 max(28px,calc((100vw - var(--wrap))/2 + 28px));scroll-padding:0 max(28px,calc((100vw - var(--wrap))/2 + 28px))}
+.car-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 clamp(270px,27vw,380px);scroll-snap-align:start;position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer;border:0;padding:0;background:var(--concrete);color:#fff;text-align:left}
+.slide:first-child{flex-basis:clamp(270px,40vw,560px);aspect-ratio:auto}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 65%;transition:transform .7s}
+.slide:hover img{transform:scale(1.03)}
+.slide .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 20px;background:linear-gradient(180deg,transparent,rgba(18,18,20,.72))}
+.slide h3{font-size:clamp(18px,1.6vw,22px);line-height:1.15;color:#fff}
+.slide p{font-size:15px;color:#E4E2DE;margin-top:6px;line-height:1.4}
+.slide .cnt{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;border-bottom:1px solid var(--oak);padding-bottom:2px}
+.slide .tag{position:absolute;left:16px;top:16px;background:var(--wine);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:3px}
+.car-nav{display:flex;align-items:center;gap:22px;margin-top:28px}
+.car-bar{flex:1;height:2px;background:var(--line);position:relative}
+.car-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:left .15s,width .15s}
+.car-btn{width:52px;height:52px;border-radius:50%;border:0;background:none;box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.car-btn:hover:not(:disabled){background:var(--ink);color:#fff}
+.car-btn:disabled{opacity:.3;cursor:default}
+.car-btn svg{width:20px;height:20px}
+.car-count{font-size:15px;color:var(--ink2);min-width:56px}
 
 /* before / after */
 .ba-sec{background:var(--concrete)}
@@ -238,8 +244,6 @@ input[type=range]{height:28px}
   .sec-head{grid-template-columns:1fr;gap:18px}.sec-head .lead{justify-self:start}
   .hero-sub{grid-template-columns:1fr}
   .facts .wrap{grid-template-columns:1fr 1fr}
-  .feature{grid-template-columns:1fr 1fr 1fr}.feature .info{grid-column:1/-1}
-  .works{grid-template-columns:repeat(2,1fr)}
   .ba-wrap,.why,.contact,.calc,.pay-note{grid-template-columns:1fr}
   .ba{max-width:560px}
   .why{gap:44px}.why-ph{position:static}.why-ph figure{aspect-ratio:4/3}
@@ -263,10 +267,10 @@ input[type=range]{height:28px}
   .strip figure{flex:0 0 82%;scroll-snap-align:start}
   .facts .wrap{gap:22px 18px;padding-top:28px;padding-bottom:30px}
   .facts span{font-size:14px}
-  .feature{grid-template-columns:1fr 1fr}.feature figure:nth-child(n+4){display:none}
-  .feature .info{padding:24px}
-  .works{gap:28px 6px}
-  .work h3{font-size:16px}.work p{font-size:14px}
+  .car-track{padding:0 18px;scroll-padding:0 18px;gap:6px}
+  .slide,.slide:first-child{flex-basis:84%;aspect-ratio:4/5}
+  .car-btn{display:none}
+  .car-nav{margin-top:20px}
   .thumbs{margin-top:0;max-width:none;gap:8px}.thumb{font-size:14px}
   .ba{margin:0 -18px;width:calc(100% + 36px);max-width:none;aspect-ratio:4/5}
   .ba .knob{width:48px;height:48px}
@@ -355,18 +359,17 @@ input[type=range]{height:28px}
   <div class="wrap">
     <div class="sec-head">
       <h2>Объекты, которые<br>уже сдали</h2>
-      <p class="lead">Всё снято на объектах после сдачи, без рендеров. Нажмите на квартиру, чтобы посмотреть все фото.</p>
+      <p class="lead">Всё снято на объектах после сдачи, без рендеров. Листайте объекты, нажмите на квартиру, чтобы посмотреть все фото.</p>
     </div>
-    <div class="feature" id="feature" role="button" tabindex="0" aria-label="Открыть фото: квартира под ключ, декабрь 2026">
-      <div class="info">
-        <div><h3>Квартира под ключ, декабрь 2026</h3><p>Паркет ёлочкой, световые линии, скрытые двери, гардеробная в коридоре, два санузла с ревизионными люками.</p></div>
-        <span class="more">Все 10 фото</span>
-      </div>
-      <figure><img src="img/p26_2.jpg" alt="Гостиная, паркет ёлочкой"></figure>
-      <figure><img src="img/p26_4.jpg" alt="Коридор с гардеробом"></figure>
-      <figure><img src="img/p26_5.jpg" alt="Кухня с люстрой"></figure>
-    </div>
-    <div class="works" id="worksGrid"></div>
+  </div>
+  <div class="car">
+    <div class="car-track" id="worksGrid"></div>
+  </div>
+  <div class="wrap car-nav">
+    <span class="car-count" id="carCount"></span>
+    <div class="car-bar"><i id="carBar"></i></div>
+    <button class="car-btn" id="carPrev" type="button" aria-label="Предыдущий объект"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="car-btn" id="carNext" type="button" aria-label="Следующий объект"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
 
@@ -535,7 +538,7 @@ document.getElementById('mwa').href = WA_LINK;
 
 /* объекты */
 const works = [
-  {t:"Квартира под ключ", m:"декабрь 2026", d:"", imgs:["p26_1","p26_2","p26_3","p26_4","p26_5","p26_6","p26_7","p26_8","p26_9","p26_11"]},
+  {t:"Квартира под ключ", m:"декабрь 2026", d:"паркет ёлочкой, световые линии, скрытые двери, гардеробная в коридоре", tag:"Сдана в декабре", imgs:["p26_1","p26_2","p26_3","p26_4","p26_5","p26_6","p26_7","p26_8","p26_9","p26_11"]},
   {t:"ЖК Da Vinci", m:"132,7 м²", d:"ул. Береке, 75, с дизайн-проектом", imgs:["dv132_kitchen","dv132_parquet","dv132_chandelier"]},
   {t:"ЖК Alpamys", m:"108 м²", d:"ул. Набережная, 49Б, с дизайн-проектом", imgs:["alp108_kitchen","alp108_bed","alp108_kitchen2","alp108_mirror"]},
   {t:"ЖК Jana Qala", m:"111 м²", d:"ул. Абая, 111, с дизайн-проектом", imgs:["jq111_kitchen","jq111_living","jq_hall","jq_bed","jq_rings","jq_guest"]},
@@ -545,24 +548,37 @@ const works = [
   {t:"ЖК Da Vinci", m:"кухня и гостевая", d:"кухня 18 м², гостевая 28 м², санузел 6,4 м²", imgs:["dv28_guest","dv18_kitchen","dv_bath_tub"]},
   {t:"Квартира под ключ", m:"2026", d:"чистовая отделка, свет, климат", imgs:["y26_living","y26_kitchen","y26_bed","y26b_dining","y26b_sofa"]},
 ];
-const grid = document.getElementById('worksGrid');
+const track = document.getElementById('worksGrid');
 works.forEach((w,i) => {
-  if (i === 0) return;                       // первый объект показан крупно сверху
-  const el = document.createElement('button'); el.className = 'work'; el.type = 'button';
-  el.innerHTML = `<figure><img loading="lazy" src="img/${w.imgs[0]}.jpg" alt="${w.t}, ${w.m}"><span class="cnt">${w.imgs.length} фото</span></figure>
-    <h3>${w.t}, ${w.m}</h3><p>${w.d}</p>`;
+  const el = document.createElement('button'); el.className = 'slide'; el.type = 'button';
+  el.setAttribute('aria-label', `${w.t}, ${w.m}: открыть ${w.imgs.length} фото`);
+  el.innerHTML = `<img ${i>2?'loading="lazy"':''} src="img/${w.imgs[0]}.jpg" alt="">${w.tag?`<span class="tag">${w.tag}</span>`:''}
+    <span class="cap"><h3>${w.t}, ${w.m}</h3><p>${w.d}</p><span class="cnt">Смотреть ${w.imgs.length} фото</span></span>`;
   el.onclick = () => openLb(i, 0);
-  grid.appendChild(el);
+  track.appendChild(el);
 });
-const feat = document.getElementById('feature');
-feat.onclick = () => openLb(0, 0);
-feat.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(0, 0); } };
+/* карусель: стрелки, полоска прогресса, счётчик */
+const slides = [...track.children], cPrev = document.getElementById('carPrev'), cNext = document.getElementById('carNext');
+function curSlide(){ const x = track.scrollLeft + 2; let k = 0; slides.forEach((s,i)=>{ if (s.offsetLeft - slides[0].offsetLeft <= x) k = i; }); return k; }
+function carUpd(){
+  const max = track.scrollWidth - track.clientWidth, r = max > 0 ? track.scrollLeft / max : 0, vis = track.clientWidth / track.scrollWidth;
+  const bar = document.getElementById('carBar'); bar.style.width = (vis*100)+'%'; bar.style.left = (r*(1-vis)*100)+'%';
+  const k = track.scrollLeft >= max - 4 ? slides.length - 1 : curSlide();
+  document.getElementById('carCount').textContent = `${k+1} / ${slides.length}`;
+  cPrev.disabled = track.scrollLeft < 4; cNext.disabled = track.scrollLeft >= max - 4;
+}
+function carGo(d){ const k = Math.max(0, Math.min(slides.length-1, curSlide()+d)); track.scrollTo({left: slides[k].offsetLeft - slides[0].offsetLeft, behavior:'smooth'}); }
+cPrev.onclick = () => carGo(-1); cNext.onclick = () => carGo(1);
+track.addEventListener('scroll', carUpd, {passive:true}); addEventListener('resize', carUpd); carUpd();
 
 /* просмотр фото */
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
 let cur = [0,0], lastFocus = null;
-function openLb(w, k){ if(!lb.classList.contains('on')) lastFocus = document.activeElement; cur=[w,k]; const it=works[w]; lbImg.src=`img/${it.imgs[k]}.jpg`; lbImg.alt=`${it.t}, фото ${k+1}`; lbCap.textContent=`${it.t}, ${it.m}. Фото ${k+1} из ${it.imgs.length}`; lb.classList.add('on'); lb.querySelector('.x').focus(); }
-function closeLb(){ lb.classList.remove('on'); if(lastFocus) lastFocus.focus(); }
+function openLb(w, k){ if(!lb.classList.contains('on')) lastFocus = document.activeElement; cur=[w,k]; const it=works[w]; lbImg.src=`img/${it.imgs[k]}.jpg`; lbImg.alt=`${it.t}, фото ${k+1}`; lbCap.textContent=`${it.t}, ${it.m}. Фото ${k+1} из ${it.imgs.length}`; lb.classList.add('on'); document.body.style.overflow='hidden'; lb.querySelector('.x').focus(); }
+function closeLb(){ lb.classList.remove('on'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+let tx = null;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1); });
 function step(d){ const it=works[cur[0]]; openLb(cur[0], (cur[1]+d+it.imgs.length)%it.imgs.length); }
 lb.querySelector('.x').onclick = closeLb;
 lb.querySelector('.pv').onclick = () => step(-1);
